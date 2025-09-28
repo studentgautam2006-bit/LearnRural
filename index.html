@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1b5e20" />
+  <meta name="description" content="LearnRural – accessible, offline-first learning with micro-lessons, quizzes, mentorship, and live class reminders." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>LearnRural</title>
+</head>
+<body>
+  <header class="app-header minimal">
+    <div class="brand">
+      <span class="logo inline-svg" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2e7d32"/>
+              <stop offset="100%" stop-color="#1b5e20"/>
+            </linearGradient>
+          </defs>
+          <circle cx="256" cy="256" r="240" fill="url(#g)"/>
+          <g fill="#fff">
+            <path d="M128 336c40-24 88-36 128-36s88 12 128 36v36c-40-16-88-24-128-24s-88 8-128 24v-36z"/>
+            <circle cx="256" cy="200" r="44"/>
+            <circle cx="180" cy="232" r="28"/>
+            <circle cx="332" cy="232" r="28"/>
+            <path d="M96 376c0-10 8-18 18-18h284c10 0 18 8 18 18v28c0 6-5 10-11 10H107c-6 0-11-4-11-10v-28z"/>
+          </g>
+        </svg>
+      </span>
+      <h1>LearnRural</h1>
+    </div>
+    <div class="lang-wrap">
+      <label for="lang-select" class="sr-only">Language</label>
+      <select id="lang-select" aria-label="Select language">
+        <option value="en" selected>English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="te">తెలుగు</option>
+        <option value="bn">বাংলা</option>
+        <option value="mr">मराठी</option>
+        <option value="ta">தமிழ்</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Home View -->
+    <section id="view-home" class="view active" aria-label="Home">
+      <div class="hero glass">
+        <div class="hero-logo-wrapper" aria-hidden="true">
+          <svg class="hero-logo" width="90" height="90" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img">
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2e7d32"/>
+                <stop offset="100%" stop-color="#1b5e20"/>
+              </linearGradient>
+            </defs>
+            <circle cx="256" cy="256" r="240" fill="url(#g2)"/>
+            <g fill="#fff">
+              <path d="M128 336c40-24 88-36 128-36s88 12 128 36v36c-40-16-88-24-128-24s-88 8-128 24v-36z"/>
+              <circle cx="256" cy="200" r="44"/>
+              <circle cx="180" cy="232" r="28"/>
+              <circle cx="332" cy="232" r="28"/>
+              <path d="M96 376c0-10 8-18 18-18h284c10 0 18 8 18 18v28c0 6-5 10-11 10H107c-6 0-11-4-11-10v-28z"/>
+            </g>
+          </svg>
+        </div>
+        <h2>Accessible learning for rural students</h2>
+        <p class="sub">Curriculum-aligned micro-lessons, simple quizzes, mentorship, and live class reminders. Works offline.</p>
+        <div class="cta-grid">
+          <button id="cta-lessons" class="cta">Start Lessons</button>
+          <button id="cta-quiz" class="cta">Quick Quiz</button>
+          <button id="cta-mentor" class="cta">Ask Mentor</button>
+          <button id="cta-live" class="cta">Live Class</button>
+        </div>
+        <ul class="bullets">
+          <li>Low bandwidth. Offline-first.</li>
+          <li>Audio support for low literacy.</li>
+          <li>Multilingual: EN / HI / TE.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Lessons View -->
+    <section id="view-lessons" class="view" aria-label="Lessons">
+      <h2 id="lessons-title">Micro-lessons</h2>
+      <div id="lessons-list" class="card-list" role="list"></div>
+      <div class="backbar"><button class="back-home">⟵ Home</button></div>
+    </section>
+
+    <!-- Quiz View -->
+    <section id="view-quiz" class="view" aria-label="Quiz">
+      <h2 id="quiz-title">Interactive Quiz</h2>
+      <div id="quiz-container" class="card"></div>
+      <div class="backbar"><button class="back-home">⟵ Home</button></div>
+    </section>
+
+    <!-- Mentorship View -->
+    <section id="view-mentor" class="view" aria-label="Mentorship">
+      <h2>Mentorship</h2>
+      <form id="mentor-form" class="card" autocomplete="on">
+        <label>Name<input type="text" id="m-name" required /></label>
+        <label>Region<input type="text" id="m-region" /></label>
+        <label>Question<textarea id="m-question" rows="3" required></textarea></label>
+        <button type="submit">Send</button>
+        <p class="hint">Works offline. We will sync when connected.</p>
+      </form>
+      <ul id="mentor-outbox" class="card-list"></ul>
+      <div class="backbar"><button class="back-home">⟵ Home</button></div>
+    </section>
+
+    <!-- Schedule View -->
+    <section id="view-schedule" class="view" aria-label="Live Class">
+      <h2>Live Class Schedule</h2>
+      <div class="card">
+        <label>Next monthly session date<input type="date" id="live-date" /></label>
+        <label>Time<input type="time" id="live-time" /></label>
+        <label>Meeting link<input type="url" id="live-link" placeholder="https://..." /></label>
+        <button id="save-live">Save & Notify</button>
+        <p class="hint">We'll remind you on the day. Works offline.</p>
+      </div>
+      <div id="live-summary" class="card"></div>
+      <div class="backbar"><button class="back-home">⟵ Home</button></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Accessible, low-bandwidth learning. Offline-first.</small>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
